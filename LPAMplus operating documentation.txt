@@ -1,0 +1,251 @@
+以下部分为潜在剖面分析Mplus代码部分:
+
+TITLE: LPA 2-class using 6 variables;
+
+DATA:
+  FILE = F:\\research\\202506\\fear\\Mplus\\ip.csv;——!数据格式需要为csv-8，并且不含有任何中文说明、序号、表头相关数据，全部为数值型数字，如需添加表头需另添代码
+
+VARIABLE:
+  NAMES = ip1 ip2 ip3 ip4 ip5 ip6 ip7 ip8 ip9 ip10 ip11 ip12;
+  USEVARIABLES = ip1 ip2 ip3 ip4 ip5 ip6 ip7 ip8 ip9 ip10 ip11 ip12;——!变量名称
+  MISSING ARE ALL(99);
+  CLASSES = c(2);——!这里需要修改类别数，需要手动修改，如1-5
+
+ANALYSIS:
+  TYPE = MIXTURE;
+  STARTS = 220 50;
+  PROCESSOR = 4
+
+OUTPUT:
+  TECH1 TECH8 TECH11 TECH14 TECH15;  ——! 输出AIC, BIC, aBIC, Entropy, LMRT, BLRT
+
+SAVEDATA: 
+  FILE = F:\research\202506\fear\Mplus\LPA6.dat;——!存储文件
+  SAVE = CPROBABILITIES;
+
+PLOT:
+  TYPE = PLOT3;
+  SERIES = ip1-ip12(*);
+
+
+以下部分为结果输出部分，在.out文件中检索
+1.检索Information Criteria
+输出AIC, BIC, aBIC
+
+Information Criteria
+
+          Akaike (AIC)                   10778.370
+          Bayesian (BIC)                 10916.022
+          Sample-Size Adjusted BIC       10798.676
+            (n* = (n + 2) / 24)
+
+
+
+2.检索Entropy
+输出
+Entropy
+
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON THEIR MOST LIKELY LATENT CLASS MEMBERSHIP
+
+Class Counts and Proportions
+
+    Latent
+   Classes
+
+       1              139          0.45574
+       2              166          0.54426
+
+
+CLASSIFICATION QUALITY
+
+     Entropy                         0.839
+
+
+
+3.检索TECHNICAL 11
+输出
+LMR
+
+TECHNICAL 11 OUTPUT
+
+     Random Starts Specifications for the k-1 Class Analysis Model
+        Number of initial stage random starts                 220
+        Number of final stage optimizations                    50
+
+
+
+     VUONG-LO-MENDELL-RUBIN LIKELIHOOD RATIO TEST FOR 1 (H0) VERSUS 2 CLASSES
+
+          H0 Loglikelihood Value                        -5729.224
+          2 Times the Loglikelihood Difference            754.077
+          Difference in the Number of Parameters               13
+          Mean                                             86.593
+          Standard Deviation                              118.573
+          P-Value                                          0.0023
+
+     LO-MENDELL-RUBIN ADJUSTED LRT TEST
+
+          Value                                           744.071
+          P-Value                                          0.0025——!LMR
+
+
+
+4.检索TECHNICAL 14
+输出
+BLRT
+
+TECHNICAL 14 OUTPUT
+
+     Random Starts Specifications for the k-1 Class Analysis Model
+        Number of initial stage random starts                 220
+        Number of final stage optimizations                    50
+
+     Random Starts Specification for the k-1 Class Model for Generated Data
+        Number of initial stage random starts                   0
+        Number of final stage optimizations for the
+           initial stage random starts                          0
+     Random Starts Specification for the k Class Model for Generated Data
+        Number of initial stage random starts                  40
+        Number of final stage optimizations                     8
+     Number of bootstrap draws requested                   Varies
+
+
+     PARAMETRIC BOOTSTRAPPED LIKELIHOOD RATIO TEST FOR 1 (H0) VERSUS 2 CLASSES
+
+          H0 Loglikelihood Value                        -5729.224
+          2 Times the Loglikelihood Difference            754.077
+          Difference in the Number of Parameters               13
+          Approximate P-Value                              0.0000——!BLRT
+          Successful Bootstrap Draws                            5
+
+     WARNING:  OF THE 5 BOOTSTRAP DRAWS, 3 DRAWS HAD BOTH A SMALLER LRT VALUE THAN THE
+     OBSERVED LRT VALUE AND NOT A REPLICATED BEST LOGLIKELIHOOD VALUE FOR THE 2-CLASS MODEL.
+     THIS MEANS THAT THE P-VALUE MAY NOT BE TRUSTWORTHY DUE TO LOCAL MAXIMA.
+     INCREASE THE NUMBER OF RANDOM STARTS USING THE LRTSTARTS OPTION.
+
+
+
+
+5.检索MODEL RESULTS
+输出条件概率
+
+Latent Class 1
+
+ Means
+    IP1                2.318      0.107     21.586      0.000
+    IP2                1.845      0.098     18.864      0.000
+    IP3                2.181      0.151     14.405      0.000
+    IP4                1.893      0.252      7.510      0.000
+    IP5                2.115      0.152     13.936      0.000
+    IP6                2.330      0.245      9.527      0.000
+    IP7                1.621      0.222      7.287      0.000
+    IP8                1.696      0.298      5.684      0.000
+    IP9                2.189      0.172     12.717      0.000
+    IP10               2.114      0.216      9.781      0.000
+    IP11               2.056      0.380      5.413      0.000
+    IP12               1.710      0.253      6.759      0.000
+
+ Variances
+    IP1                0.605      0.092      6.598      0.000
+    IP2                0.817      0.134      6.083      0.000
+    IP3                1.147      0.143      8.034      0.000
+    IP4                0.970      0.097     10.038      0.000
+    IP5                1.111      0.108     10.275      0.000
+    IP6                1.349      0.101     13.332      0.000
+    IP7                0.769      0.079      9.720      0.000
+    IP8                0.796      0.104      7.641      0.000
+    IP9                0.673      0.072      9.317      0.000
+    IP10               0.668      0.078      8.558      0.000
+    IP11               0.707      0.137      5.145      0.000
+    IP12               0.923      0.099      9.322      0.000
+
+Latent Class 2
+
+ Means
+    IP1                3.360      0.169     19.849      0.000
+    IP2                2.923      0.211     13.863      0.000
+    IP3                3.029      0.200     15.111      0.000
+    IP4                3.049      0.113     27.023      0.000
+    IP5                2.649      0.158     16.755      0.000
+    IP6                3.321      0.129     25.665      0.000
+    IP7                2.194      0.078     28.294      0.000
+    IP8                2.749      0.090     30.638      0.000
+    IP9                3.366      0.162     20.728      0.000
+    IP10               3.143      0.113     27.792      0.000
+    IP11               3.191      0.081     39.546      0.000
+    IP12               2.665      0.099     26.818      0.000
+
+ Variances
+    IP1                0.605      0.092      6.598      0.000
+    IP2                0.817      0.134      6.083      0.000
+    IP3                1.147      0.143      8.034      0.000
+    IP4                0.970      0.097     10.038      0.000
+    IP5                1.111      0.108     10.275      0.000
+    IP6                1.349      0.101     13.332      0.000
+    IP7                0.769      0.079      9.720      0.000
+    IP8                0.796      0.104      7.641      0.000
+    IP9                0.673      0.072      9.317      0.000
+    IP10               0.668      0.078      8.558      0.000
+    IP11               0.707      0.137      5.145      0.000
+    IP12               0.923      0.099      9.322      0.000
+
+Latent Class 3
+
+ Means
+    IP1                4.502      0.139     32.299      0.000
+    IP2                3.866      0.183     21.087      0.000
+    IP3                4.119      0.196     20.965      0.000
+    IP4                4.354      0.255     17.082      0.000
+    IP5                3.493      0.206     16.996      0.000
+    IP6                4.287      0.173     24.818      0.000
+    IP7                3.806      0.197     19.353      0.000
+    IP8                4.038      0.173     23.397      0.000
+    IP9                4.370      0.130     33.613      0.000
+    IP10               4.263      0.179     23.847      0.000
+    IP11               4.582      0.107     42.857      0.000
+    IP12               4.374      0.236     18.523      0.000
+
+ Variances
+    IP1                0.605      0.092      6.598      0.000
+    IP2                0.817      0.134      6.083      0.000
+    IP3                1.147      0.143      8.034      0.000
+    IP4                0.970      0.097     10.038      0.000
+    IP5                1.111      0.108     10.275      0.000
+    IP6                1.349      0.101     13.332      0.000
+    IP7                0.769      0.079      9.720      0.000
+    IP8                0.796      0.104      7.641      0.000
+    IP9                0.673      0.072      9.317      0.000
+    IP10               0.668      0.078      8.558      0.000
+    IP11               0.707      0.137      5.145      0.000
+    IP12               0.923      0.099      9.322      0.000
+
+
+
+
+6.检索Classification Probabilities
+输出分类准确率、归类正确率
+
+Average Latent Class Probabilities for Most Likely Latent Class Membership (Row)
+by Latent Class (Column)
+
+           1        2        3
+
+    1   0.949    0.051    0.000
+    2   0.043    0.951    0.006
+    3   0.000    0.068    0.932
+
+
+Classification Probabilities for the Most Likely Latent Class Membership (Column)
+by Latent Class (Row)
+
+           1        2        3
+
+    1   0.915    0.085    0.000
+    2   0.025    0.958    0.018
+    3   0.000    0.024    0.976
+
+
+
+7.使用trancsv.R
+将输出的txt文件转为csv格式，表格中最后一列为各个样本所属类别
